@@ -9,7 +9,7 @@ class UExponentialHeightFogComponent;
 class USkyAtmosphereComponent;
 class USkyLightComponent;
 
-/** Physically based sky + sun/moon with a running day-night cycle (Lumen lit, no baking). */
+/** Sky, sun and moon. Shadows stay on cascaded shadow maps so UE 5.8 does not GPU-crash. */
 UCLASS()
 class OPENCITY_API AOCWorldEnvironment : public AActor
 {
