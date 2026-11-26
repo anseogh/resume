@@ -16,6 +16,7 @@ AOCWorldEnvironment::AOCWorldEnvironment()
 	Sun->AtmosphereSunLightIndex = 0;
 	Sun->Intensity = 10.f;
 	Sun->LightSourceAngle = 0.5f;
+	Sun->CastRaytracedShadow = ECastRayTracedShadow::Disabled;
 
 	Moon = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("Moon"));
 	Moon->SetupAttachment(RootComponent);
@@ -25,6 +26,7 @@ AOCWorldEnvironment::AOCWorldEnvironment()
 	Moon->Intensity = 0.f;
 	Moon->LightColor = FColor(150, 170, 255);
 	Moon->SetCastShadows(false);
+	Moon->CastRaytracedShadow = ECastRayTracedShadow::Disabled;
 
 	SkyAtmosphere = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("SkyAtmosphere"));
 	SkyAtmosphere->SetupAttachment(RootComponent);
@@ -32,14 +34,14 @@ AOCWorldEnvironment::AOCWorldEnvironment()
 	SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight"));
 	SkyLight->SetupAttachment(RootComponent);
 	SkyLight->SetMobility(EComponentMobility::Movable);
-	SkyLight->bRealTimeCapture = true;
+	SkyLight->bRealTimeCapture = false;
 	SkyLight->SourceType = ESkyLightSourceType::SLS_CapturedScene;
 
 	Fog = CreateDefaultSubobject<UExponentialHeightFogComponent>(TEXT("HeightFog"));
 	Fog->SetupAttachment(RootComponent);
 	Fog->FogDensity = 0.012f;
 	Fog->FogHeightFalloff = 0.15f;
-	Fog->bEnableVolumetricFog = true;
+	Fog->bEnableVolumetricFog = false;
 }
 
 void AOCWorldEnvironment::BeginPlay()
@@ -63,11 +65,11 @@ void AOCWorldEnvironment::Tick(float DeltaSeconds)
 		TimeOfDay = FMath::Fmod(TimeOfDay + DeltaSeconds * 24.f / (DayLengthMinutes * 60.f), 24.f);
 	}
 
-	// Moving the sun invalidates shadow caches, so only nudge it a few times per second.
+	// Moving the sun invalidates shadow maps, so only nudge it once a second.
 	LightingTimer -= DeltaSeconds;
 	if (LightingTimer <= 0.f)
 	{
-		LightingTimer = 0.5f;
+		LightingTimer = 1.f;
 		UpdateLighting();
 	}
 }
@@ -83,4 +85,5 @@ void AOCWorldEnvironment::UpdateLighting()
 	Sun->SetIntensity(10.f * FMath::Clamp(SunHeight * 4.f, 0.f, 1.f));
 	Moon->SetIntensity(0.4f * FMath::Clamp(-SunHeight * 3.f, 0.f, 1.f));
 	SkyLight->SetIntensity(SunHeight > 0.f ? 1.f : 2.f);
+	SkyLight->RecaptureSky();
 }

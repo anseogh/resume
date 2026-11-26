@@ -58,5 +58,6 @@ if errorlevel 1 (
 
 echo.
 echo 빌드 성공. 에디터를 엽니다.
-start "" "%ENGINE%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJECT%"
+echo 화면의 GPU 온도, FPS 표시 프로그램은 꺼 두세요.
+start "" "%ENGINE%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJECT%" -clearPSODriverCache -NoLiveCoding
 exit /b 0
