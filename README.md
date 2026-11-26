@@ -11,9 +11,9 @@ GTA 스타일 게임의 **핵심 시스템 뼈대**를 UE5 C++로 구현한 프�
 
 ## 실행 방법
 
-1. Unreal Engine **5.8**과 Visual Studio 2022(“C++를 사용한 게임 개발” 워크로드)를 설치합니다. 런처의 **새 프로젝트**가 아니라, 이 저장소의 `OpenCity.uproject`를 엽니다.
-2. `OpenCity.uproject`를 우클릭한 뒤 **Generate Visual Studio project files**를 선택합니다.
-3. `OpenCity.uproject`를 더블클릭하면 C++ 모듈 빌드를 묻습니다. **Yes**를 누릅니다.
+1. Unreal Engine **5.8**과 Visual Studio 2022 또는 2026(“C++를 사용한 게임 개발” 워크로드)를 설치합니다.
+2. 받은 폴더를 `C:\OpenCity`처럼 영문 경로에 둡니다. 한글이 들어간 경로에서는 모듈 빌드가 실패합니다.
+3. `Build.bat`을 더블클릭합니다. `OpenCityEditor` 모듈을 직접 컴파일한 뒤 에디터를 엽니다. 빌드가 끝나기 전에 `OpenCity.uproject`만 열면 “게임 모듈을 찾지 못했습니다”가 납니다.
 4. 에디터에서 **Play**를 누릅니다. 빈 맵이어도 게임 모드가 도시, 하늘, 플레이어를 자동으로 생성합니다.
 
 한글이 네모(□)로 보이면 Noto Sans KR 같은 한글 폰트를 임포트하고
